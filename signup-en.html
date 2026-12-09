@@ -1,4 +1,6 @@
-<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<!doctype html><html lang="en" dir="ltr"><head><script>(function(){var m=location.search.match(/[?&]theme=(dark|light)/);
+if(m){document.cookie='naharda_theme='+m[1]+';path=/;max-age=31536000;samesite=Lax';
+document.documentElement.setAttribute('data-theme',m[1]);}})();</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>document.documentElement.className+=" js"</script><script>(function(){try{
 var m=document.cookie.match(/(?:^|; )naharda_theme=(dark|light)/);
@@ -77,7 +79,23 @@ audio{width:100%;margin-top:8px}
  .ghost{height:36px;padding:0 12px;font-size:13px;white-space:nowrap}
  .vcard audio{height:32px}}
 a{color:var(--acc)}
-</style><style>
+.launch{border-bottom:1px solid var(--line);background:var(--surf);backdrop-filter:blur(12px)}
+.lwrap{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding-block:10px}
+.launch.big{background:transparent;border:0;backdrop-filter:none;margin:18px auto 4px;max-width:620px}
+.launch.big .lwrap{flex-direction:column;gap:10px;padding-block:0}
+.launch.big .ltitle{font-size:14px;letter-spacing:.2px}
+.launch.big .lunits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:420px}
+.launch.big .lu{min-width:0;padding:10px 4px;border-radius:14px;background:var(--surf);border:1px solid var(--line)}
+.launch.big .lu b{font-size:26px}
+.launch.big .lu span{font-size:11px}
+.teaserline{font-size:15px;color:var(--muted);font-weight:600}
+.ltitle{font-size:13px;color:var(--muted);font-weight:600}
+.lunits{display:flex;gap:8px}
+.lu{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:4px 8px;
+border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.lu b{font-size:16px;line-height:1.2;color:var(--acc);font-variant-numeric:tabular-nums}
+.lu span{font-size:10px;color:var(--muted)}
+@media(max-width:430px){.lwrap{gap:10px}.ltitle{font-size:11px}.lu{min-width:44px;padding:3px 6px}.lu b{font-size:15px}}</style><style>
 @font-face{font-family:Cairo;src:url(static/fonts/cairo-arabic.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:Cairo;src:url(static/fonts/cairo-latin.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Inter;src:url(static/fonts/inter-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -150,58 +168,7 @@ html[data-theme="light"] .themesw .i-sun{display:none}
 @media(max-width:430px){.brand{font-size:15px}.top .btn{padding:0 10px;font-size:13px}.langsw{padding:0 9px;font-size:11px}}
 .langsw:hover{color:var(--text);border-color:var(--line2)}
 .langsw b{color:var(--acc)}
-</style><script>(function(){var m=location.search.match(/[?&]theme=(dark|light)/);if(m){document.documentElement.setAttribute("data-theme",m[1]);}})();</script></head><body class="en"><div class="wrap"><header><h1>Sign up</h1><div class="nav"><a href="signup-en.html"><button class="ghost" type="button">Log in</button></a><a class="langsw" href="signup.html" hreflang="ar" lang="ar" rel="alternate">العربية</a><button type="button" class="langsw themesw" aria-label="Theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i-moon"><path d="M20 14.4A8.2 8.2 0 1 1 9.6 4a6.6 6.6 0 0 0 10.4 10.4z"/></svg></button></div></header>
-
-<form method="post" action="#" onsubmit="return false">
-<style>
-.pv{display:grid;gap:14px;margin-top:10px}
-@media(min-width:820px){.pv{grid-template-columns:repeat(3,1fr)}}
-.pcard{position:relative;display:flex;flex-direction:column;padding:24px 18px 18px;border:1px solid var(--line);
-border-radius:16px;background:var(--card);cursor:pointer}
-.pcard input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-.pcard:focus-within{outline:2px solid var(--acc);outline-offset:2px}
-html[lang="ar"] .pfeat li{padding-right:20px;padding-left:0}
-html[lang="ar"] .pfeat li:before{right:1px;left:auto}
-html[lang="en"] .pfeat li{padding-left:20px;padding-right:0}
-html[lang="en"] .pfeat li:before{left:1px;right:auto}
-.pcard.rec{border-color:var(--line-acc)}
-.pcard:has(input:checked){border-color:var(--acc);background:var(--card);box-shadow:0 0 0 1px var(--acc) inset}
-.ribbon{position:absolute;top:-11px;inset-inline-start:18px;background:var(--acc);color:var(--acc-ink);font-size:11px;
-font-weight:700;padding:3px 10px;border-radius:999px}
-.pname{font-size:14px;color:var(--muted);font-weight:600}
-.pprice{display:flex;align-items:baseline;gap:7px;margin:8px 0 0}
-.pnum{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.5px;color:var(--acc)}
-.punit{font-size:13px;color:var(--muted)}
-.pfeat{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
-.pfeat li{font-size:12.5px;color:var(--muted);position:relative;margin-bottom:6px;padding-inline-start:20px}
-.pfeat li:before{content:"";position:absolute;top:.55em;width:9px;height:5px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg);inset-inline-start:1px}
-.pcheck{position:absolute;top:16px;inset-inline-end:16px;color:var(--acc);display:none;font-size:19px;
-line-height:1;font-weight:700}
-.pcard:has(input:checked) .pcheck{display:block}
-.phero:has(input:checked) .pcheck{display:block}
-.pvB{display:grid;gap:14px;margin-top:10px}
-.phero{position:relative;display:grid;gap:20px;padding:26px 22px;border:1px solid var(--acc);border-radius:18px;
-background:var(--card);cursor:pointer}
-@media(min-width:820px){.phero{grid-template-columns:1fr 1fr;align-items:center}}
-.phero input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-.phero .pnum{font-size:52px}
-.phero .pfeat{border:0;margin:0;padding:0}
-.pslim{display:grid;gap:14px}
-@media(min-width:820px){.pslim{grid-template-columns:1fr 1fr}}
-.pslim .pcard{padding:20px 18px 16px}
-.pslim .pnum{font-size:30px}
-</style><div class="pv"><label class="pcard"><input type="radio" name="plan" value="free"><span class="pcheck">✓</span><div class="pname">Free</div><div class="pprice"><span class="pnum">0</span><span class="punit">EGP - free trial</span></div><ul class="pfeat"><li>1 videos/day</li><li>up to 30 sec</li><li>2 voices</li><li>«Write your idea» off</li></ul></label><label class="pcard rec"><input type="radio" name="plan" value="premium" checked><span class="ribbon">Most popular</span><span class="pcheck">✓</span><div class="pname">Premium</div><div class="pprice"><span class="pnum">200</span><span class="punit">EGP / month</span></div><ul class="pfeat"><li>10 videos/day</li><li>up to 120 sec</li><li>6 voices</li><li>«Write your idea» on</li></ul></label><label class="pcard"><input type="radio" name="plan" value="vip"><span class="pcheck">✓</span><div class="pname">VIP</div><div class="pprice"><span class="pnum">500</span><span class="punit">EGP / month</span></div><ul class="pfeat"><li>50 videos/day</li><li>up to 200 sec</li><li>8 voices</li><li>«Write your idea» on</li></ul></label></div>
-<div class="card" style="margin-top:14px">
-  <label class="blk">Your details</label><input type="text" name="name" placeholder="Name" autocomplete="name">
-  <div style="height:10px"></div>
-  <input type="text" name="email" placeholder="Email" autocomplete="email">
-  <div style="height:10px"></div>
-  <input type="text" name="u" placeholder="Username" autocomplete="username">
-  <div style="height:10px"></div>
-  <input type="password" name="p" placeholder="Password" autocomplete="new-password">
-</div>
-<button class="main" type="button" onclick="alert('دي نسخة تجريبية - التسجيل مش شغال هنا')">Continue to payment</button>
-</form>
+</style></head><body class="en"><div class="wrap"><header><h1>Sign up opens 16 December</h1><div class="nav"><a href="/en/login"><button class="ghost" type="button">Log in</button></a><a class="langsw" href="signup.html" hreflang="ar" lang="ar" rel="alternate">العربية</a><button type="button" class="langsw themesw" aria-label="Theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i-moon"><path d="M20 14.4A8.2 8.2 0 1 1 9.6 4a6.6 6.6 0 0 0 10.4 10.4z"/></svg></button></div></header><div class="card" style="text-align:center"><div class="launch big" id="launchband" data-remaining="571871" data-deadline="2026-12-16T00:00:00+02:00" data-lang="en"><div class="wrap lwrap"><div class="ltitle">Opens to everyone on 16 December</div><div class="lunits"><div class="lu"><b data-u="d">6</b><span>days</span></div><div class="lu"><b data-u="h">14</b><span>hours</span></div><div class="lu"><b data-u="m">51</b><span>minutes</span></div><div class="lu"><b data-u="s">11</b><span>seconds</span></div></div></div></div><p class="plhint" style="font-size:14px;line-height:1.9">We are getting the studio ready. Registration opens to everyone on 16 December. If you already have an account you can log in.</p></div>
 <footer>Built and developed by Mohamed Waleed. All rights reserved.</footer></div><script>
 (function(){var els=document.querySelectorAll('.reveal');if(!els.length)return;
 function showAll(){els.forEach(function(e){e.classList.add('in')});}
@@ -228,5 +195,11 @@ if(s<=0){b.remove();return;}
 var d=Math.floor(s/86400),h=Math.floor((s%86400)/3600),m=Math.floor((s%3600)/60),sec=Math.floor(s%60);
 var q=function(k){var e=b.querySelector('[data-u="'+k+'"]');return e;};
 q('d').textContent=d;q('h').textContent=pad(h);q('m').textContent=pad(m);q('s').textContent=pad(sec);
+var ar=b.dataset.lang==='ar';
+var U={ar:[['يوم','يومين','أيام','يوم'],['ساعة','ساعتين','ساعات','ساعة'],['دقيقة','دقيقتين','دقائق','دقيقة'],['sec','ثانيتين','ثواني','sec']],
+       en:[['day','days','days','days'],['hour','hours','hours','hours'],['minute','minutes','minutes','minutes'],['second','seconds','seconds','seconds']]}[ar?'ar':'en'];
+var K=['d','h','m','s'],V=[d,h,m,sec];
+for(var i=0;i<4;i++){var n=V[i],f=U[i],lab=(n===1?f[0]:(n===2?f[1]:(n>=3&&n<=10?f[2]:f[3])));
+var sp=b.querySelector('[data-u="'+K[i]+'"]').parentNode.querySelector('span');if(sp)sp.textContent=lab;}
 setTimeout(paint,250);}
-paint();})();</script><div style="position:fixed;inset-block-end:0;inset-inline:0;z-index:99;text-align:center;font:600 12px Cairo,sans-serif;padding:8px;background:#000a;color:#fff;backdrop-filter:blur(6px)">دي نسخة تجريبية للمعاينة بس</div></body></html>
+paint();})();</script><div style="position:fixed;inset:auto 0 0 0;z-index:99;background:#111;color:#fff;font:600 12px/1.5 system-ui,sans-serif;text-align:center;padding:7px 10px;opacity:.94">معاينة تصميم بس — الموقع الحقيقي لسه مش منشور، والأزرار والدخول مش شغالين هنا.</div></body></html>
