@@ -95,6 +95,15 @@ text-overflow:ellipsis;min-width:0}
 .btn{display:inline-block;padding:11px 18px;border-radius:11px;text-decoration:none;font-weight:600;font-size:15px}
 .btn.solid{background:var(--acc);color:var(--acc-ink)}
 .btn.line{border:1px solid var(--line2);color:var(--text)}
+.launch{border-bottom:1px solid var(--line);background:var(--surf);backdrop-filter:blur(12px)}
+.lwrap{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding-block:10px}
+.ltitle{font-size:13px;color:var(--muted);font-weight:600}
+.lunits{display:flex;gap:8px}
+.lu{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:4px 8px;
+border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.lu b{font-size:16px;line-height:1.2;color:var(--acc);font-variant-numeric:tabular-nums}
+.lu span{font-size:10px;color:var(--muted)}
+@media(max-width:430px){.lwrap{gap:10px}.ltitle{font-size:11px}.lu{min-width:44px;padding:3px 6px}.lu b{font-size:15px}}
 .hero{padding:64px 0 10px;text-align:center}
 .hero h1{font-size:clamp(30px,5vw,54px);line-height:1.3;margin:0 0 16px;font-weight:800;letter-spacing:-.5px}
 .hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--acc),var(--acc2) 55%,var(--acc3));
@@ -147,6 +156,7 @@ footer a{color:var(--muted);text-decoration:none;margin-inline-start:14px}
 </style><script>(function(){var m=location.search.match(/[?&]theme=(dark|light)/);if(m){document.documentElement.setAttribute("data-theme",m[1]);}})();</script></head><body>
 <header class="top"><div class="wrap row"><div class="brand">Studio <span>Elnaharda</span></div>
 <div class="ctrls"><a class="btn line" href="signup-en.html">Log in</a><a class="langsw" href="index.html" hreflang="ar" lang="ar" rel="alternate">العربية</a><button type="button" class="langsw themesw" aria-label="Theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="i-moon"><path d="M20 14.4A8.2 8.2 0 1 1 9.6 4a6.6 6.6 0 0 0 10.4 10.4z"/></svg></button></div></div></header>
+<div class="launch" id="launchband" data-remaining="572130" data-deadline="2026-12-16T00:00:00+02:00"><div class="wrap lwrap"><div class="ltitle">Opens to everyone on 16 December</div><div class="lunits"><div class="lu"><b data-u="d">06</b><span>days</span></div><div class="lu"><b data-u="h">14</b><span>hours</span></div><div class="lu"><b data-u="m">55</b><span>minutes</span></div><div class="lu"><b data-u="s">30</b><span>seconds</span></div></div></div></div>
 <main class="wrap">
 <section class="hero">
 <h1>An idea in Arabic, and out comes <em>a finished video</em> in minutes</h1>
@@ -176,6 +186,10 @@ footer a{color:var(--muted);text-decoration:none;margin-inline-start:14px}
 border-radius:16px;background:var(--card);cursor:pointer}
 .pcard input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .pcard:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+html[lang="ar"] .pfeat li{padding-right:20px;padding-left:0}
+html[lang="ar"] .pfeat li:before{right:1px;left:auto}
+html[lang="en"] .pfeat li{padding-left:20px;padding-right:0}
+html[lang="en"] .pfeat li:before{left:1px;right:auto}
 .pcard.rec{border-color:var(--line-acc)}
 .pcard:has(input:checked){border-color:var(--acc);background:var(--card);box-shadow:0 0 0 1px var(--acc) inset}
 .ribbon{position:absolute;top:-11px;inset-inline-start:18px;background:var(--acc);color:var(--acc-ink);font-size:11px;
@@ -185,9 +199,8 @@ font-weight:700;padding:3px 10px;border-radius:999px}
 .pnum{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.5px;color:var(--acc)}
 .punit{font-size:13px;color:var(--muted)}
 .pfeat{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
-.pfeat li{font-size:12.5px;color:var(--muted);padding-inline-start:20px;position:relative;margin-bottom:6px}
-.pfeat li:before{content:"";position:absolute;inset-inline-start:1px;top:.55em;width:9px;height:5px;
-border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
+.pfeat li{font-size:12.5px;color:var(--muted);position:relative;margin-bottom:6px;padding-inline-start:20px}
+.pfeat li:before{content:"";position:absolute;top:.55em;width:9px;height:5px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg);inset-inline-start:1px}
 .pcheck{position:absolute;top:16px;inset-inline-end:16px;color:var(--acc);display:none;font-size:19px;
 line-height:1;font-weight:700}
 .pcard:has(input:checked) .pcheck{display:block}
@@ -236,4 +249,14 @@ document.querySelectorAll('.themesw').forEach(function(b){b.addEventListener('cl
  var h=document.documentElement;var t=h.getAttribute('data-theme')==='light'?'dark':'light';
  h.setAttribute('data-theme',t);
  document.cookie='naharda_theme='+t+';path=/;max-age=31536000;samesite=Lax';
- paint();});});})();</script><div style="position:fixed;inset-block-end:0;inset-inline:0;z-index:99;text-align:center;font:600 12px Cairo,sans-serif;padding:8px;background:#000a;color:#fff;backdrop-filter:blur(6px)">دي نسخة تجريبية للمعاينة بس</div></body></html>
+ paint();});});})();</script><script>(function(){var b=document.getElementById('launchband');if(!b){return;}
+var left=parseInt(b.dataset.remaining||'0',10);if(!(left>0)){b.remove();return;}
+var t0=performance.now();
+function pad(n){return (n<10?'0':'')+n;}
+function paint(){var s=Math.max(0,left-(performance.now()-t0)/1000);
+if(s<=0){b.remove();return;}
+var d=Math.floor(s/86400),h=Math.floor((s%86400)/3600),m=Math.floor((s%3600)/60),sec=Math.floor(s%60);
+var q=function(k){var e=b.querySelector('[data-u="'+k+'"]');return e;};
+q('d').textContent=d;q('h').textContent=pad(h);q('m').textContent=pad(m);q('s').textContent=pad(sec);
+setTimeout(paint,250);}
+paint();})();</script><div style="position:fixed;inset-block-end:0;inset-inline:0;z-index:99;text-align:center;font:600 12px Cairo,sans-serif;padding:8px;background:#000a;color:#fff;backdrop-filter:blur(6px)">دي نسخة تجريبية للمعاينة بس</div></body></html>
